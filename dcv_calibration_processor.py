@@ -4,7 +4,7 @@
 Offline DC voltage calibration processor for Keysight 34401A (Fluke 5720A reference).
 校准离线数据处理、测量不确定度评定与符合性判定工具
 
-Version   : 1.0.0 (release candidate, pending laboratory validation)
+Version   : 1.0.0 (not yet bench-validated, pending laboratory validation)
 Requires  : Python 3.8+ (standard library only)
 Author    : Yunqi Wang <wangyunqi907@gmail.com>
 Copyright : Copyright (C) 2026 Yunqi Wang
@@ -58,7 +58,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 # 1. Instrument specifications
 # =============================================================================
 
-SOFTWARE_VERSION = "1.0.0-rc.1"
+SOFTWARE_VERSION = "1.0.0"
 DUT_SPEC_VERSION = "Keysight_34401A_ServiceGuide_Ed9_2014"
 REF_SPEC_VERSION = "Fluke_5720A_SeriesII_ExtendedSpecs_2012"
 POINT_PLAN_VERSION = "CG15_v3_plus_Keysight_34401A_5Zero_31Gain"
@@ -192,7 +192,7 @@ def calc_5720a_std_uncertainty_v(
 
     if mode == "CERT_PLUS_DRIFT":
         raise ValueError(
-            "Reference mode 'CERT_PLUS_DRIFT' is not yet validated and is disabled in v1.0.0-rc.1. "
+            "Reference mode 'CERT_PLUS_DRIFT' is not yet validated and is disabled in v1.0.0. "
             "Use 'SPEC_NOMINAL'."
         )
 
@@ -304,7 +304,7 @@ class ValidationError(Exception):
 class MetadataCheckResult:
     metadata: Dict[str, Any]
     spec_basis: str
-    reference_mode: str             # "SPEC_NOMINAL" (CERT_ACTUAL disabled in v1.0.0-rc.1)
+    reference_mode: str             # "SPEC_NOMINAL" (CERT_ACTUAL disabled in v1.0.0)
     spec_conformity_record_id: str  # ISO/IEC 17025 §6.4.4 pre-use conformity record ID
     terminal: str                   # "Front" or "Rear"
     temp_status: str
@@ -431,7 +431,7 @@ def load_and_validate_metadata(json_path: str) -> MetadataCheckResult:
     reference_mode = str(meta.get("reference_mode", "SPEC_NOMINAL")).strip()
     if reference_mode == "CERT_ACTUAL":
         errors.append(
-            "reference_mode='CERT_ACTUAL' is not yet validated and is disabled in v1.0.0-rc.1. "
+            "reference_mode='CERT_ACTUAL' is not yet validated and is disabled in v1.0.0. "
             "Use 'SPEC_NOMINAL'."
         )
     elif reference_mode not in VALID_TOP_REF_MODES:
@@ -714,7 +714,7 @@ def load_and_validate_readings_csv(
 
             if ref_mode == "CERT_PLUS_DRIFT":
                 raise ValidationError(
-                    f"Line {line_no}: ref_mode='CERT_PLUS_DRIFT' is not yet validated and is disabled in v1.0.0-rc.1. "
+                    f"Line {line_no}: ref_mode='CERT_PLUS_DRIFT' is not yet validated and is disabled in v1.0.0. "
                     "Use 'SPEC_NOMINAL'."
                 )
 
@@ -727,7 +727,7 @@ def load_and_validate_readings_csv(
                     if abs(ref_actual_v - nominal_v) > 1e-12:
                         raise ValidationError(
                             f"Line {line_no}: under {ref_mode} (uncorrected use), ref_actual_v ({ref_actual_v} V) "
-                            f"must equal nominal_v ({nominal_v} V). Corrected certificate mode is disabled in v1.0.0-rc.1."
+                            f"must equal nominal_v ({nominal_v} V). Corrected certificate mode is disabled in v1.0.0."
                         )
             else:
                 ref_actual_v = _parse_float(ref_actual_str, line_no, "ref_actual_v")

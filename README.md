@@ -2,7 +2,7 @@
 
 An offline Python tool for DC voltage (DCV) calibration data processing, measurement uncertainty evaluation, and conformity assessment of a **Keysight / Agilent 34401A (6½-digit DMM)** calibrated against a **Fluke 5720A Series II** multifunction calibrator. It uses only the Python 3.8+ standard library with no external dependencies.
 
-- Version: `v1.0.0` (release candidate, pending laboratory validation)
+- Version: `v1.0.0` (not yet bench-validated, pending laboratory validation; see Section 8)
 - Main script: `dcv_calibration_processor.py`
 - Point plan: `CG15_v3_plus_Keysight_34401A_5Zero_31Gain`
 - License: GNU GPL v3.0 or later (see [`LICENSE`](LICENSE))
