@@ -1,0 +1,17 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Generated demo data and report outputs
+demo_data/
+demo_out/
+output_reports/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,57 @@
+{
+  "run_id": "CAL-2026-1127-34401A-DEMO",
+  "calibration_date": "2026-11-27",
+  "operator": "Calibration Technician",
+  "verifier": "Lead Metrologist",
+  "calibration_phase": "As-Found",
+  "reference_mode": "SPEC_NOMINAL",
+  "is_new_acceptance": false,
+  "use_90d_spec": false,
+  "force_24h_spec": false,
+  "allow_low_n": false,
+  "require_math_null_for_dcv": true,
+  "allow_partial_plan": false,
+  "thermal_emf_halfwidth_uV": 0.2,
+  "environment": {
+    "lab_temp_c": 22.5,
+    "std_tcal_c": 21.8,
+    "rel_humidity_pct": 48.0
+  },
+  "dut_info": {
+    "manufacturer": "Keysight / Agilent",
+    "model": "34401A",
+    "serial_number": "MY47012345",
+    "terminal": "Front"
+  },
+  "dut_config": {
+    "warmup_hours": 2.5,
+    "digits": 6.5,
+    "nplc": 100,
+    "autozero": true,
+    "input_impedance": {
+      "100mV": ">10GOhm",
+      "1V": ">10GOhm",
+      "10V": ">10GOhm",
+      "100V": "10MOhm",
+      "1000V": "10MOhm"
+    }
+  },
+  "reference_standard": {
+    "manufacturer": "Fluke",
+    "model": "5720A Series II",
+    "serial_number": "7654321",
+    "cert_id": "MSL-2026-5720A-001",
+    "cert_cal_date": "2026-06-30",
+    "cert_due_date": "2027-06-30",
+    "dc_zeros_days_ago": 12,
+    "spec_conformity_confirmed": true,
+    "spec_conformity_record_id": "VER-2026-5720A-001"
+  },
+  "decision_rule": {
+    "rule_id": "NON_BINARY_GUARD_BAND",
+    "guard_band_factor_r": 1.0,
+    "risk_type": "specific",
+    "statistical_assumption": "Exact continuous Student-t + Rectangular/Triangular convolution (p=95.45%, GUM G.4.1 Note 1); conformity evaluated on GUM 7.2.6 matched E_rep and ceiling U_rep",
+    "agreed_with_customer": true
+  }
+}

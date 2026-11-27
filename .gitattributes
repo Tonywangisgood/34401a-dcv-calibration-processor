@@ -1,0 +1,2 @@
+# Store every file byte-for-byte so CHECKSUMS.sha256 verifies on all platforms (no CRLF/LF conversion)
+* -text
